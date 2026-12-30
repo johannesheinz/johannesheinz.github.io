@@ -29,6 +29,8 @@ const LANGUAGES = {
     skip: 'Skip to the projects',
     older: 'Older projects',
     profiles: 'My profiles',
+    install: 'Install as an app',
+    installSteps: 'Open the Share menu and choose “Add to Home Screen”.',
   },
   de: {
     work: 'Ich entwickle Software bei Swimbird in Stockholm.',
@@ -60,6 +62,8 @@ const LANGUAGES = {
     skip: 'Zu den Projekten springen',
     older: 'Ältere Projekte',
     profiles: 'Meine Profile',
+    install: 'Als App installieren',
+    installSteps: 'Öffne das Teilen-Menü und wähle „Zum Home-Bildschirm“.',
   },
   fr: {
     work: 'Je développe des logiciels chez Swimbird à Stockholm.',
@@ -91,6 +95,8 @@ const LANGUAGES = {
     skip: 'Aller aux projets',
     older: 'Projets plus anciens',
     profiles: 'Mes profils',
+    install: 'Installer comme app',
+    installSteps: 'Ouvrez le menu Partager et choisissez « Sur l’écran d’accueil ».',
   },
   it: {
     work: 'Sviluppo software da Swimbird a Stoccolma.',
@@ -122,6 +128,8 @@ const LANGUAGES = {
     skip: 'Vai ai progetti',
     older: 'Progetti precedenti',
     profiles: 'I miei profili',
+    install: 'Installa come app',
+    installSteps: 'Apri il menu Condividi e scegli “Aggiungi alla schermata Home”.',
   },
   es: {
     work: 'Desarrollo software en Swimbird, en Estocolmo.',
@@ -153,6 +161,8 @@ const LANGUAGES = {
     skip: 'Saltar a los proyectos',
     older: 'Proyectos anteriores',
     profiles: 'Mis perfiles',
+    install: 'Instalar como app',
+    installSteps: 'Abre el menú Compartir y elige «Añadir a pantalla de inicio».',
   },
   pt: {
     work: 'Desenvolvo software na Swimbird, em Estocolmo.',
@@ -184,6 +194,8 @@ const LANGUAGES = {
     skip: 'Pular para os projetos',
     older: 'Projetos mais antigos',
     profiles: 'Meus perfis',
+    install: 'Instalar como app',
+    installSteps: 'Abra o menu Compartilhar e escolha “Adicionar à Tela de Início”.',
   },
   nb: {
     work: 'Jeg utvikler programvare hos Swimbird i Stockholm.',
@@ -215,6 +227,8 @@ const LANGUAGES = {
     skip: 'Hopp til prosjektene',
     older: 'Eldre prosjekter',
     profiles: 'Mine profiler',
+    install: 'Installer som app',
+    installSteps: 'Åpne Del-menyen og velg «Legg til på Hjem-skjerm».',
   },
   sv: {
     work: 'Jag utvecklar mjukvara på Swimbird i Stockholm.',
@@ -246,6 +260,8 @@ const LANGUAGES = {
     skip: 'Hoppa till projekten',
     older: 'Äldre projekt',
     profiles: 'Mina profiler',
+    install: 'Installera som app',
+    installSteps: 'Öppna Dela-menyn och välj ”Lägg till på hemskärmen”.',
   },
   fi: {
     work: 'Kehitän ohjelmistoja Swimbirdillä Tukholmassa.',
@@ -277,6 +293,8 @@ const LANGUAGES = {
     skip: 'Siirry projekteihin',
     older: 'Vanhempia projekteja',
     profiles: 'Profiilini',
+    install: 'Asenna sovelluksena',
+    installSteps: 'Avaa Jaa-valikko ja valitse ”Lisää Koti-valikkoon”.',
   },
 };
 const known = tag => {

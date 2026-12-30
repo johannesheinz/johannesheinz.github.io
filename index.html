@@ -2,14 +2,17 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Johannes Heinz</title>
 <meta name="description" content="Johannes Heinz builds software at Swimbird in Stockholm, and small tools you can run yourself.">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#031a21">
+<meta name="apple-mobile-web-app-title" content="J. Heinz">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" href="fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script src="settings.js"></script>
@@ -97,6 +100,7 @@
 <footer>
 <div class="tell"><p class="count" role="status"><span class="keep" data-t="empty">The nest is empty.</span></p>
 <div class="foot"><button data-steal data-t="send">Send the raven</button><button id="back" hidden data-t="giveBack">Give the letters back</button></div>
+<div class="app"><button id="install" hidden data-t="install">Install as an app</button><p id="install-steps" hidden data-t="installSteps">Open the Share menu and choose “Add to Home Screen”.</p></div>
 <div class="settings">
 <button id="theme" class="switch" role="switch" aria-checked="true" data-t-label="darkMode" aria-label="Dark mode"><i></i></button>
 <div class="flags" role="group" data-t-label="language" aria-label="Language">
@@ -121,5 +125,6 @@
 </nav>
 <script src="languages.js"></script>
 <script src="main.js"></script>
+<script src="app.js"></script>
 </body>
 </html>

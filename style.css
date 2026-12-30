@@ -6,7 +6,9 @@
   --bg:light-dark(#0090b0,#031a21);
   --text:light-dark(#000,#e6f3f7);
   --shade:light-dark(#00394a,#00718c);
+  --title:#fff;
   --hover:light-dark(#fff,#4fcdea);
+  --link-hover:light-dark(#000,#4fcdea);
   --title-hover:light-dark(#000,#4fcdea);
   --raven:light-dark(#000,#19a7c9);
   --raven-shade:light-dark(#003c4d,#00323f);
@@ -32,19 +34,23 @@ h1,h2,p,ul{margin:0;padding:0}
 ul{list-style:none}
 p,li{text-wrap:pretty}
 .keep{display:inline-block;text-wrap:balance}
-html{overflow-x:clip;background:var(--bg)}
+html{overflow-x:clip;background:var(--bg);scroll-padding:2rem 0 9rem}
 html.low{background:#000}
 body{margin:0;background:var(--bg);color:var(--text);font:500 1.15rem/1.45 Familjen,sans-serif;overflow-x:clip}
 a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:2px}
-a:hover{color:var(--hover)}
+a:hover{color:var(--link-hover);text-decoration-thickness:4px}
 :focus-visible{outline:4px solid #fff;outline-offset:4px}
-main{position:relative;padding:0 4vw}
+#page{position:relative;padding:0 4vw}
+main:focus{outline:none}
+.skip{position:absolute;left:4vw;top:-6rem;z-index:7;background:#000;color:#fff;font-weight:700;padding:.6em 1em}
+.skip:focus{top:1rem}
+.skip:hover{color:#fff}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
-h1,h2{font-weight:700;letter-spacing:-.055em;color:#fff;isolation:isolate}
+h1,h2{font-weight:700;letter-spacing:-.055em;color:var(--title);isolation:isolate}
 h1{font-size:15.1vw;line-height:.95;white-space:nowrap;margin-left:-.02em}
 h2{font-size:17vw;line-height:.8}
-h2 a{text-decoration:none;color:#fff}
+h2 a{text-decoration:none;color:var(--title)}
 h2 a:hover{color:var(--title-hover)}
 .l{display:inline-block;position:relative;white-space:pre}
 .l::before{content:attr(data-c);position:absolute;left:0;top:0;z-index:-1;color:var(--shade);filter:blur(.013em);will-change:transform;transform:translate(var(--sx,.04em),var(--sy,.04em))}
@@ -222,8 +228,9 @@ button:hover{background:var(--hover);color:#000}
 
 section{margin-top:11vw}
 .about{display:flex;flex-wrap:wrap;gap:1rem 3rem;margin-top:3.2vw}
-.about p{max-width:34rem}
-.about ul{display:flex;gap:1.5rem;font-weight:700}
+.about p{max-width:34rem;padding-top:.3rem}
+.about ul{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem;font-weight:700}
+.about ul a{display:inline-block;padding:.3rem 0}
 section:nth-of-type(2) .about{margin-left:38vw}
 section:nth-of-type(3) .about{margin-left:12vw}
 .old{columns:2;column-gap:4vw;margin-top:12vw}
@@ -263,7 +270,7 @@ footer button{color:#000}
 }
 
 /* letters on their way home */
-.flier{position:absolute;z-index:6;color:#fff;font-weight:700;white-space:pre;pointer-events:none;will-change:transform}
+.flier{position:absolute;z-index:6;color:var(--title);font-weight:700;white-space:pre;pointer-events:none;will-change:transform}
 .settings{display:flex;flex-wrap:wrap;gap:1rem 1.6rem;align-items:center}
 .settings button{padding:0;background:none}
 .settings .switch{position:relative;width:3.7rem;height:2rem;border-radius:2rem;background:#1fa9c8;box-shadow:inset 0 0 0 2px #fff;transition:background .35s}
@@ -282,3 +289,35 @@ footer button{color:#000}
 .dock svg{width:1.55rem;height:1.55rem;fill:currentColor}
 .dock a:first-child svg{width:2rem;height:2rem}
 .dock a:hover{background:#000;color:#fff}
+
+@media(prefers-contrast:more){
+  :root{
+    --bg:light-dark(#5fd0ea,#000);
+    --text:light-dark(#000,#fff);
+    --title:light-dark(#000,#fff);
+    --title-hover:light-dark(#00323f,#8fe3f7);
+    --link-hover:light-dark(#000,#8fe3f7);
+    --shade:light-dark(#fff,#00718c);
+    --left-behind:light-dark(#00485a,#8fe3f7);
+    --button-text:light-dark(#fff,#000);
+    --far:light-dark(#4cc2de,#07303b);
+    --near:light-dark(#38b2d0,#052731);
+    --line:light-dark(#000,#fff)
+  }
+  .stars,.clouds{display:none}
+  .l::before{filter:none}
+  .l.gone::before{color:var(--left-behind)}
+  .glyph-shadow{fill:light-dark(#00485a,#00718c)}
+  footer button{background:#5fd0ea}
+  :focus-visible,.dock a:focus-visible{box-shadow:0 0 0 4px #000}
+}
+@media(forced-colors:active){
+  .stars,.clouds,.l::before,.glyph-shadow,#bird-shadow{display:none}
+  .glyph{fill:CanvasText}
+  #bird path{fill:Highlight}
+  .skip,button{border:2px solid}
+  .settings .flags button{border:0}
+  .settings .flags button[aria-pressed=true]{outline-color:Highlight}
+  .settings .switch,.settings .switch[aria-checked=true]{background:ButtonFace}
+  .switch i,.switch[aria-checked=true] i{left:.2rem;top:.17rem;background:ButtonText;forced-color-adjust:none}
+}

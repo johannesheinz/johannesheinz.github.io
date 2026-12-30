@@ -8,12 +8,12 @@ function ravenPath(s){let d='';RAVEN.forEach((c,i)=>{d+=i?'C':'M';for(let j=0;j<
 const still=matchMedia('(prefers-reduced-motion: reduce)');
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const main = $('main'), header = $('header'), world = $('#world'), me = $('#me'), disc = $('#disc'), scene = $('.scene');
+const page = $('#page'), header = $('header'), world = $('#world'), me = $('#me'), disc = $('#disc'), scene = $('.scene');
 const bird = $('#bird'), wing = $('#bird path'), cargo = $('#bird text'), birdShadow = $('#bird-shadow');
 const sky = $('#sky'), nest = $('.nest'), loot = $('#loot'), cable = $('#cable'), count = $('.count'), back = $('#back'), pause = $('#pause');
 
 /* headings become single letters, so each one can be stolen and lit */
-$$('h1,h2').forEach(h => {
+$$('h1,section h2').forEach(h => {
   const holder = h.querySelector('a') || h, name = holder.textContent;
   holder.textContent = '';
   const spoken = Object.assign(document.createElement('span'), { className: 'sr', textContent: name });
@@ -29,21 +29,21 @@ $('.glyph').setAttribute('d', LETTER);
 $('.glyph-shadow').setAttribute('d', LETTER);
 const dock = $$('.dock a');
 const letters = $$('.l').filter(l => l.textContent.trim());
-const pageBox = el => { const a = el.getBoundingClientRect(), b = main.getBoundingClientRect(); return { x: a.left - b.left, y: a.top - b.top, w: a.width, h: a.height }; };
+const pageBox = el => { const a = el.getBoundingClientRect(), b = page.getBoundingClientRect(); return { x: a.left - b.left, y: a.top - b.top, w: a.width, h: a.height }; };
 
 /* the cursor is the lamp: shadows fall away from it */
 const lamp = { x: innerWidth * .3, y: innerHeight * .15, tx: innerWidth * .3, ty: innerHeight * .15 };
 let spots = [], lit = '';
 const measure = () => { spots = [...letters, $('.home')].map(el => { const b = pageBox(el); return { el, x: b.x + b.w / 2, y: b.y + b.h / 2 }; }); lit = ''; };
-const away = (x, y) => [Math.tanh((x - lamp.x) / (innerWidth * .3)), Math.tanh((y - lamp.y) / (innerHeight * .4))];
+const away = (x, y) => still.matches ? [.5, .5] : [Math.tanh((x - lamp.x) / (innerWidth * .3)), Math.tanh((y - lamp.y) / (innerHeight * .4))];
 addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && !still.matches) { lamp.tx = e.clientX; lamp.ty = e.clientY; } });
 function shine() {
   lamp.x += (lamp.tx - lamp.x) * .12;
   lamp.y += (lamp.ty - lamp.y) * .12;
-  const key = lamp.x.toFixed(0) + ' ' + lamp.y.toFixed(0) + ' ' + scrollY;
+  const key = lamp.x.toFixed(0) + ' ' + lamp.y.toFixed(0) + ' ' + scrollY + ' ' + still.matches;
   if (key === lit) return;
   lit = key;
-  const top = main.getBoundingClientRect().top;
+  const top = page.getBoundingClientRect().top;
   for (const s of spots) {
     if (s.y + top < -400 || s.y + top > innerHeight + 400) continue;
     const [x, y] = away(s.x, s.y + top);
@@ -61,6 +61,7 @@ function shine() {
 /* the figure: JS decides where he is, CSS decides how he moves */
 const GROUND = 318, STOP = { code: 190, wood: 590, guitar: 1000, disc: 1370, nap: 1780 };
 const OUT = { left: -130, right: 2130 };
+const calm = () => paused || still.matches;
 let clock = 0, waits = [], walkTo = null, focus = STOP.code, pan = null, paused = false, inView = true;
 const him = { x: STOP.code, dir: 1, face: 1 }, grass = [STOP.disc + 62, -5], dish = { x: grass[0], y: grass[1] };
 const act = name => { world.dataset.scene = name; };
@@ -171,7 +172,7 @@ function drawBird() {
   if (key === drawn) return;
   drawn = key;
   sky.classList.toggle('resting', mode === 'rest');
-  const d = ravenPath(pos.s), top = main.getBoundingClientRect().top, [ax, ay] = away(pos.x, pos.y + top);
+  const d = ravenPath(pos.s), top = page.getBoundingClientRect().top, [ax, ay] = away(pos.x, pos.y + top);
   const at = (x, y) => 'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') scale(' + pos.k * pos.flip + ' ' + pos.k + ') translate(-250 -230)';
   const height = mode === 'rest' ? 26 * pos.k : 26 * pos.k + 14;
   wing.setAttribute('d', d); bird.setAttribute('transform', at(pos.x, pos.y));
@@ -183,7 +184,7 @@ const fly = (target, ms) => new Promise(done => {
   if (Math.abs(first.x - a.x) > 8) pos.flip = first.x < a.x ? -1 : 1;
   const lift = Math.min(180, Math.hypot(first.x - a.x, first.y - a.y) * .25);
   const step = t => {
-    const to = target(), u = Math.min(1, Math.max(0, (t - t0) / ms)), e = u < .5 ? 2 * u * u : 1 - 2 * (1 - u) * (1 - u);
+    const to = target(), u = calm() ? 1 : Math.min(1, Math.max(0, (t - t0) / ms)), e = u < .5 ? 2 * u * u : 1 - 2 * (1 - u) * (1 - u);
     pos.x = a.x + (to.x - a.x) * e; pos.y = a.y + (to.y - a.y) * e - Math.sin(Math.PI * u) * lift; pos.k = a.k + (to.k - a.k) * e;
     pos.s = .62 + .38 * Math.cos((t - t0) / 62); drawBird();
     u < 1 ? requestAnimationFrame(step) : done();
@@ -210,23 +211,24 @@ const tell = (n, ...keys) => count.replaceChildren(...keys.flatMap(key => {
 }));
 const heap = i => { let row = 0, size = 6; i %= 21; while (i >= size) { i -= size--; row++; } const order = i % 2 ? (i + 1) / 2 : -i / 2; return [300 + (order + (size % 2 ? 0 : -.5)) * 58, 196 - row * 46]; };
 function drop(l) {
-  const NS = 'http://www.w3.org/2000/svg', g = document.createElementNS(NS, 'g'), t = document.createElementNS(NS, 'text'), i = stolen.length - 1, [x, y] = heap(i);
+  const NS = 'http://www.w3.org/2000/svg', g = document.createElementNS(NS, 'g'), t = document.createElementNS(NS, 'text'), i = stolen.indexOf(l), [x, y] = heap(i);
   t.textContent = l.textContent;
   g.tilt = (i * 67 + 48) % 70 - 35;
   t.setAttribute('transform', 'translate(' + x + ' ' + y + ') rotate(' + g.tilt + ' 0 -30)');
   g.append(t); loot.prepend(g); l.loot = g;
-  if (stolen.length === 1) tell(1, 'one', 'pleased'); else tell(stolen.length, 'many', 'greedy');
+  const n = stolen.filter(s => s.loot).length;
+  if (n === 1) tell(1, 'one', 'pleased'); else tell(n, 'many', 'greedy');
   back.hidden = false;
 }
 async function steal() {
-  if (mode === 'steal' || mode === 'homing') return;
-  const left = letters.filter(l => !l.classList.contains('gone') && l.textContent !== '-');
+  if (!calm() && (mode === 'steal' || mode === 'homing')) return;
+  const left = letters.filter(l => !l.classList.contains('gone') && !stolen.includes(l) && l.textContent !== '-');
   const seen = left.filter(l => { const r = l.getBoundingClientRect(); return r.top > -20 && r.bottom < innerHeight + 60; });
   const pool = seen.length ? seen : left;
   if (!pool.length) return;
   const l = pool[Math.floor(Math.random() * pool.length)];
   stolen.push(l);
-  if (still.matches) { l.classList.add('gone'); drop(l); return; }
+  if (calm()) { l.classList.add('gone'); drop(l); return; }
   mode = 'steal'; trail = null;
   const k = Math.min(.7, Math.max(.32, innerWidth / 2600));
   await fly(() => { const b = pageBox(l); return { x: b.x + b.w / 2, y: b.y + b.h * .25, k }; }, 1000);
@@ -253,7 +255,7 @@ async function flyHome(l, delay) {
   const pose = (x, y, turn, scale) => 'translate(' + x + 'px,' + y + 'px) rotate(' + turn + 'deg) scale(' + scale + ')';
   await new Promise(done => setTimeout(done, delay));
   l.loot.remove(); l.loot = null;
-  main.append(flier);
+  page.append(flier);
   await flier.animate([
     { transform: pose(dx, dy, tilt, size), easing: 'cubic-bezier(.3,0,.6,1)' },
     { transform: pose(dx, dy - 90, tilt * .4, size * 1.15), offset: .18, easing: 'cubic-bezier(.5,0,.3,1)' },
@@ -263,13 +265,15 @@ async function flyHome(l, delay) {
   ], { duration: 1900, fill: 'both' }).finished;
   l.classList.remove('gone'); flier.remove();
 }
-back.onclick = () => {
+back.onclick = e => {
   const home = stolen.filter(l => l.loot);
   stolen = stolen.filter(l => !l.loot);
   $('footer [data-steal]').focus({ preventScroll: true });
   back.hidden = true; tell(0, 'empty');
-  if (still.matches) { home.forEach(l => { l.classList.remove('gone'); l.loot.remove(); l.loot = null; }); return; }
+  if (calm()) { home.forEach(l => { l.classList.remove('gone'); l.loot.remove(); l.loot = null; }); return; }
   home.reverse().forEach((l, i) => flyHome(l, i * 110));
+  const byKeyboard = e.detail === 0;
+  if (byKeyboard) return;
   const first = Math.min(...home.map(l => pageBox(l).y));
   setTimeout(() => scrollTo({ top: Math.max(0, first - innerHeight * .3), behavior: 'smooth' }), 650);
 };
@@ -293,11 +297,12 @@ new IntersectionObserver(([e]) => { inView = e.isIntersecting; if (!inView) unfo
 const backdrop = () => document.documentElement.classList.toggle('low', scrollY > (document.documentElement.scrollHeight - innerHeight) / 2);
 addEventListener('scroll', backdrop, { passive: true });
 backdrop();
+still.addEventListener('change', () => { if (still.matches) unfollow(); });
 let before = 0;
 function frame(t) {
   const dt = Math.min(50, t - before); before = t;
   shine();
-  if (inView && !paused) live(dt);
+  if (inView && !calm()) live(dt);
   if (mode === 'follow') chase(t, dt);
   else { lastCam = null; if (mode === 'rest') drawBird(); }
   requestAnimationFrame(frame);
@@ -306,8 +311,7 @@ const settle = () => { measure(); place(); if (mode === 'rest') rest(); };
 addEventListener('resize', settle);
 document.fonts.ready.then(() => {
   settle();
-  if (still.matches) { shine(); addEventListener('scroll', shine, { passive: true }); return; }
   requestAnimationFrame(t => { before = t; frame(t); });
   life();
-  setTimeout(steal, 1400);
+  setTimeout(() => { if (!calm()) steal(); }, 1400);
 });

@@ -26,6 +26,9 @@ const LANGUAGES = {
     giveBack: 'Give the letters back',
     darkMode: 'Dark mode',
     language: 'Language',
+    skip: 'Skip to the projects',
+    older: 'Older projects',
+    profiles: 'My profiles',
   },
   de: {
     work: 'Ich entwickle Software bei Swimbird in Stockholm.',
@@ -54,6 +57,9 @@ const LANGUAGES = {
     giveBack: 'Buchstaben zurückgeben',
     darkMode: 'Dunkelmodus',
     language: 'Sprache',
+    skip: 'Zu den Projekten springen',
+    older: 'Ältere Projekte',
+    profiles: 'Meine Profile',
   },
   fr: {
     work: 'Je développe des logiciels chez Swimbird à Stockholm.',
@@ -82,6 +88,9 @@ const LANGUAGES = {
     giveBack: 'Rendre les lettres',
     darkMode: 'Mode sombre',
     language: 'Langue',
+    skip: 'Aller aux projets',
+    older: 'Projets plus anciens',
+    profiles: 'Mes profils',
   },
   it: {
     work: 'Sviluppo software da Swimbird a Stoccolma.',
@@ -110,6 +119,9 @@ const LANGUAGES = {
     giveBack: 'Restituisci le lettere',
     darkMode: 'Modalità scura',
     language: 'Lingua',
+    skip: 'Vai ai progetti',
+    older: 'Progetti precedenti',
+    profiles: 'I miei profili',
   },
   es: {
     work: 'Desarrollo software en Swimbird, en Estocolmo.',
@@ -138,6 +150,9 @@ const LANGUAGES = {
     giveBack: 'Devolver las letras',
     darkMode: 'Modo oscuro',
     language: 'Idioma',
+    skip: 'Saltar a los proyectos',
+    older: 'Proyectos anteriores',
+    profiles: 'Mis perfiles',
   },
   pt: {
     work: 'Desenvolvo software na Swimbird, em Estocolmo.',
@@ -166,6 +181,9 @@ const LANGUAGES = {
     giveBack: 'Devolver as letras',
     darkMode: 'Modo escuro',
     language: 'Idioma',
+    skip: 'Pular para os projetos',
+    older: 'Projetos mais antigos',
+    profiles: 'Meus perfis',
   },
   nb: {
     work: 'Jeg utvikler programvare hos Swimbird i Stockholm.',
@@ -194,6 +212,9 @@ const LANGUAGES = {
     giveBack: 'Gi tilbake bokstavene',
     darkMode: 'Mørk modus',
     language: 'Språk',
+    skip: 'Hopp til prosjektene',
+    older: 'Eldre prosjekter',
+    profiles: 'Mine profiler',
   },
   sv: {
     work: 'Jag utvecklar mjukvara på Swimbird i Stockholm.',
@@ -222,6 +243,9 @@ const LANGUAGES = {
     giveBack: 'Lämna tillbaka bokstäverna',
     darkMode: 'Mörkt läge',
     language: 'Språk',
+    skip: 'Hoppa till projekten',
+    older: 'Äldre projekt',
+    profiles: 'Mina profiler',
   },
   fi: {
     work: 'Kehitän ohjelmistoja Swimbirdillä Tukholmassa.',
@@ -250,6 +274,9 @@ const LANGUAGES = {
     giveBack: 'Palauta kirjaimet',
     darkMode: 'Tumma tila',
     language: 'Kieli',
+    skip: 'Siirry projekteihin',
+    older: 'Vanhempia projekteja',
+    profiles: 'Profiilini',
   },
 };
 const known = tag => {
